@@ -32,34 +32,103 @@
   const yearEl = document.getElementById("yearNow");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // 2. Render Reels Showcase Marquee (Original animated CSS/SVG cards showcasing your 11 reference styles)
-  const reelStyles = [
-    { badge: "FIGMA FINISH", title: "Cream & Peach Editorial", zip: "reference-profiles.md · R01", theme: "reel-theme-4", mode: "captions", words: ["DOMINANT", "IDEA", "FIRST"], videoSrc: "" },
-    { badge: "R03 STYLE", title: "Perspective Planes", zip: "01_Minimal_Editing_AI_Skill_Kit.zip", theme: "reel-theme-2", mode: "ring", icon: "3D", videoSrc: "" },
-    { badge: "R06 STYLE", title: "Glitch Strips & Slicing", zip: "01_Minimal_Editing_AI_Skill_Kit.zip", theme: "reel-theme-1", mode: "captions", words: ["FAST", "PANEL", "SLICE"], videoSrc: "" },
-    { badge: "TIMING", title: "4–6 Frame Fades", zip: "measured-motion.md · 30fps", theme: "reel-theme-3", mode: "ring", icon: "30FPS", videoSrc: "" },
-    { badge: "R04 & R10", title: "Fast Photo Runs", zip: "02_Storyboard_Contact_Sheets.zip", theme: "reel-theme-6", mode: "captions", words: ["NOUN", "CUE", "CUTAWAY"], videoSrc: "" },
-    { badge: "LANES", title: "Lower-Third Type", zip: "rulebook.md · Grammar", theme: "reel-theme-5", mode: "ring", icon: "TYPE", videoSrc: "" },
-    { badge: "DIAGRAM", title: "Relationship & Number Cards", zip: "01_Minimal_Editing_AI_Skill_Kit.zip", theme: "reel-theme-2", mode: "captions", words: ["SETUP", "REVEAL", "PROOF"], videoSrc: "" },
-    { badge: "CONTACT", title: "11 Visual Contact Sheets", zip: "R01–R11_contact.jpg", theme: "reel-theme-3", mode: "ring", icon: "R01–11", videoSrc: "" }
+  // 2. Render Reels Showcase Marquee (Real @param.edit reels + Antigravity showcase cards)
+  const agLogoSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="agGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#60A5FA"/>
+        <stop offset="50%" stop-color="#A78BFA"/>
+        <stop offset="100%" stop-color="#F87171"/>
+      </linearGradient>
+    </defs>
+    <path d="M12 2L19.5 20.5L15.8 20.5L12 11.2L8.2 20.5L4.5 20.5L12 2Z" fill="url(#agGrad)"/>
+    <path d="M8.8 15.2C10.8 14.1 13.2 14.1 15.2 15.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>`;
+
+  const reelItems = [
+    {
+      type: "video",
+      videoSrc: "media/edit-1.mp4",
+      topPill: `${agLogoSvg}<span>Antigravity</span>`,
+      subPill: `MOTION GRAPHICS · @PARAM.EDIT`
+    },
+    {
+      type: "showcase-light",
+      mainVideo: "media/edit-2.mp4",
+      rawVideo: "media/edit-2.mp4",
+      caption: `Follow <strong>@param.edit</strong><br/>for the full guide`
+    },
+    {
+      type: "video",
+      videoSrc: "media/edit-2.mp4",
+      topPill: `${agLogoSvg}<span>Antigravity</span>`,
+      subPill: `TALKING HEAD · UI CUTS`
+    },
+    {
+      type: "showcase-light",
+      mainVideo: "media/edit-1.mp4",
+      rawVideo: "media/edit-1.mp4",
+      caption: `Follow <strong>@param.edit</strong><br/>for the AI Skill ZIP`
+    },
+    {
+      type: "graphic",
+      badge: "TIMING",
+      title: "30fps Measured Motion",
+      zip: "measured-motion.md",
+      theme: "reel-theme-3",
+      mode: "ring",
+      icon: "30FPS"
+    },
+    {
+      type: "graphic",
+      badge: "11 STYLES",
+      title: "Editorial Reference System",
+      zip: "reference-profiles.md",
+      theme: "reel-theme-2",
+      mode: "captions",
+      words: ["R01–R11", "RULEBOOK", "SKILL.MD"]
+    }
   ];
 
   const marqueeEl = document.getElementById("reelMarquee");
   if (marqueeEl) {
     const buildCard = (item) => {
+      if (item.type === "video") {
+        return `
+          <figure class="reel-card reel-video-card">
+            <video src="${item.videoSrc}" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="ag-pill">${item.topPill}</div>
+            <div class="ag-sub-pill">${item.subPill}</div>
+          </figure>
+        `;
+      }
+
+      if (item.type === "showcase-light") {
+        return `
+          <figure class="reel-card reel-showcase-light">
+            <div class="reel-showcase-stage">
+              <div class="ag-pill reel-showcase-ag">${agLogoSvg}<span>Antigravity</span></div>
+              <span class="reel-showcase-raw-badge">Raw footage</span>
+              <div class="reel-showcase-raw">
+                <video src="${item.rawVideo}" autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="reel-showcase-main">
+                <video src="${item.mainVideo}" autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+            <figcaption class="reel-showcase-cap">${item.caption}</figcaption>
+          </figure>
+        `;
+      }
+
       const innerVisual = item.mode === "captions"
         ? `<div class="caption-bars">${item.words
             .map((w, idx) => `<span class="caption-pill ${idx === 1 ? "hot" : ""}">${w}</span>`)
             .join("")}</div>`
         : `<div class="pulse-ring"><span class="mono" style="font-size:12px;font-weight:700;">${item.icon}</span></div>`;
 
-      const videoHtml = item.videoSrc
-        ? `<video src="${item.videoSrc}" autoplay muted loop playsinline></video>`
-        : "";
-
       return `
         <figure class="reel-card ${item.theme}">
-          ${videoHtml}
           <span class="reel-badge">${item.badge}</span>
           <div class="reel-visual">${innerVisual}</div>
           <figcaption class="reel-footer">
@@ -70,7 +139,7 @@
       `;
     };
 
-    const htmlOnce = reelStyles.map(buildCard).join("");
+    const htmlOnce = reelItems.map(buildCard).join("");
     marqueeEl.innerHTML = htmlOnce + htmlOnce; // duplicate for seamless infinite loop
   }
 
