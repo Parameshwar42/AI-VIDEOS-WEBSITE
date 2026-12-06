@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · godthings.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="subpage-wrap">
+    <div class="narrow policy-body">
+      <a href="./" class="back-link">← Back to <span data-brand-name>godthings.ai</span></a>
+
+      <h1>Privacy Policy</h1>
+      <p class="policy-updated">Last updated: December 2026</p>
+
+      <h2>1. Information We Collect</h2>
+      <p>
+        When you purchase the ZIP Skill Kit, payment details (UPI ID, card details, or bank information) are processed directly and securely by <strong>Razorpay</strong> or <strong>Cashfree Payments</strong>. We never store your card or UPI credentials on our website.
+      </p>
+
+      <h2>2. How We Use Your Order Details</h2>
+      <p>
+        We only use your name, email address, or phone number provided at checkout to send order receipts, deliver backup ZIP download links, and provide customer support or lifetime kit updates.
+      </p>
+
+      <h2>3. Data Sharing</h2>
+      <p>
+        We never sell or rent buyer contact information to third parties.
+      </p>
+
+      <h2>4. Contact Us</h2>
+      <p>
+        For any privacy inquiries, contact <span data-support-email style="font-weight:600;">godthings.ai@gmail.com</span>.
+      </p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.SITE_CONFIG || {};
+      document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = cfg.brandName || "godthings.ai"));
+      document.querySelectorAll("[data-support-email]").forEach((el) => (el.textContent = cfg.supportEmail || "godthings.ai@gmail.com"));
+    })();
+  </script>
+</body>
+</html>

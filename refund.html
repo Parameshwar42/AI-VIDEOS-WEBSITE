@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Policy · godthings.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="subpage-wrap">
+    <div class="narrow policy-body">
+      <a href="./" class="back-link">← Back to <span data-brand-name>godthings.ai</span></a>
+
+      <h1>Refund &amp; Cancellation Policy</h1>
+      <p class="policy-updated">Last updated: December 2026</p>
+
+      <p>
+        Thank you for purchasing from <strong data-brand-name>godthings.ai</strong>. Please read this policy carefully before completing your payment of <strong data-price>₹99</strong>.
+      </p>
+
+      <h2>1. Instant Digital ZIP Products — No Refunds</h2>
+      <p>
+        Our AI Video Editing Skill Kit is delivered immediately after payment as downloadable digital ZIP archives (containing prompt workflows, skill files, templates, audio assets, and PDF guides). Because digital files cannot be returned once downloaded, <strong>all sales are final</strong>. We do not offer refunds, partial refunds, or cancellations once instant access has been provided.
+      </p>
+
+      <h2>2. Duplicate Payments or Technical Issues</h2>
+      <p>
+        We want every buyer to receive working files cleanly. We will immediately assist or resolve:
+      </p>
+      <ul>
+        <li><strong>Duplicate charges:</strong> If your UPI/bank account was debited twice for the same order, contact us with both Razorpay/Cashfree transaction IDs and we will refund the duplicate charge within 5–7 business days.</li>
+        <li><strong>Corrupted or missing ZIP links:</strong> If a file fails to download or extract, email or DM us with your payment receipt and we will send a verified working link right away.</li>
+      </ul>
+
+      <h2>3. Contact &amp; Support</h2>
+      <p>
+        Need help accessing your ZIP files? Reach out with your payment ID via Instagram DM (<a href="https://instagram.com/param.edit" data-instagram-link target="_blank" rel="noopener noreferrer" data-handle style="color:#d90000; text-decoration:underline;">@param.edit</a>) or email <span data-support-email style="font-weight:600;">godthings.ai@gmail.com</span>.
+      </p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.SITE_CONFIG || {};
+      document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = cfg.brandName || "godthings.ai"));
+      document.querySelectorAll("[data-price]").forEach((el) => (el.textContent = cfg.priceLabel || "₹99"));
+      document.querySelectorAll("[data-handle]").forEach((el) => (el.textContent = cfg.handle || "@param.edit"));
+      document.querySelectorAll("[data-instagram-link]").forEach((el) => { if (cfg.instagramUrl) el.href = cfg.instagramUrl; });
+      document.querySelectorAll("[data-support-email]").forEach((el) => (el.textContent = cfg.supportEmail || "godthings.ai@gmail.com"));
+    })();
+  </script>
+</body>
+</html>

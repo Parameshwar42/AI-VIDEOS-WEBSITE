@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions · godthings.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="subpage-wrap">
+    <div class="narrow policy-body">
+      <a href="./" class="back-link">← Back to <span data-brand-name>godthings.ai</span></a>
+
+      <h1>Terms &amp; Conditions</h1>
+      <p class="policy-updated">Last updated: December 2026</p>
+
+      <h2>1. License &amp; Permitted Use</h2>
+      <p>
+        Upon purchasing the <strong data-brand-name>godthings.ai</strong> for <strong data-price>₹99</strong>, you are granted a non-exclusive, non-transferable, lifetime single-user license to use the included AI skill ZIP files, prompt templates, and sound assets for your personal content and paid client video projects.
+      </p>
+
+      <h2>2. Prohibited Redistribution</h2>
+      <p>
+        You may not resell, redistribute, upload publicly, or share the raw ZIP files, PDF Playbook, or skill packages as your own digital product or free bundle.
+      </p>
+
+      <h2>3. Third-Party Tools</h2>
+      <p>
+        Our skill kits are designed to work alongside third-party AI tools and video utilities. Subscription limits, pricing, or availability of third-party AI providers are independent of <span data-brand-name>godthings.ai</span>.
+      </p>
+
+      <h2>4. Contact</h2>
+      <p>
+        For support or licensing questions, email <span data-support-email style="font-weight:600;">godthings.ai@gmail.com</span>.
+      </p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.SITE_CONFIG || {};
+      document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = cfg.brandName || "godthings.ai"));
+      document.querySelectorAll("[data-price]").forEach((el) => (el.textContent = cfg.priceLabel || "₹99"));
+      document.querySelectorAll("[data-support-email]").forEach((el) => (el.textContent = cfg.supportEmail || "godthings.ai@gmail.com"));
+    })();
+  </script>
+</body>
+</html>

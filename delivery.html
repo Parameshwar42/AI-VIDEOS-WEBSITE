@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Your ZIP Kit · godthings.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="subpage-wrap">
+    <div class="narrow">
+      <a href="./" class="back-link">← Back to <span data-brand-name>godthings.ai</span></a>
+
+      <div>
+        <span class="zip-pill-green">● Payment Confirmed · Instant Access</span>
+      </div>
+
+      <h1 style="margin-top:14px;">Your AI Skill ZIP Kit is ready.</h1>
+      <p style="margin-top:12px; color:#6b6b6b;">
+        Bookmark this page or download both ZIP archives below. Start by unzipping <strong>01_Minimal_Editing_AI_Skill_Kit.zip</strong> and opening <strong>START-HERE.txt</strong> inside.
+      </p>
+
+      <div id="paymentRefBox" style="display:none; margin-top:18px; padding:12px 16px; background:#fafafa; border:1px solid #eaeaea; border-radius:12px; font-size:13px; color:#4b5563;"></div>
+
+      <div class="zip-vault" style="margin-top:28px;">
+        <div class="zip-vault-head">
+          <span class="zip-vault-title">Download Your ZIP Archives</span>
+          <span class="mono" style="font-size:12px; color:#6b6b6b;">2 Files · 4.12 MB Total</span>
+        </div>
+        <div class="zip-list" id="deliveryZipList"></div>
+      </div>
+
+      <div style="margin-top:28px; padding:20px; background:#fafafa; border:1px solid #eaeaea; border-radius:16px;">
+        <div style="font-weight:700; font-size:15px;">Need help with a download?</div>
+        <p style="margin-top:6px; font-size:14px; color:#6b6b6b;">
+          If any ZIP link shows 404 during setup, make sure you placed your real <code class="mono">.zip</code> files inside the <code class="mono">zips/</code> folder matching the filenames in <code class="mono">config.js</code>. Buyers can also reach support at <span data-support-email style="font-weight:600; color:#0e0e0e;">godthings.ai@gmail.com</span>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.SITE_CONFIG || {};
+      document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = cfg.brandName || "godthings.ai"));
+      document.querySelectorAll("[data-support-email]").forEach((el) => (el.textContent = cfg.supportEmail || "godthings.ai@gmail.com"));
+
+      const params = new URLSearchParams(window.location.search);
+      const pid = params.get("pid") || params.get("razorpay_payment_id") || params.get("order_id");
+      const refBox = document.getElementById("paymentRefBox");
+      if (refBox && pid) {
+        refBox.style.display = "block";
+        refBox.innerHTML = `Payment Reference: <strong class="mono">${pid.replace(/[<>&"']/g, "")}</strong>`;
+      } else if (refBox && params.get("demo")) {
+        refBox.style.display = "block";
+        refBox.innerHTML = `<strong>Preview Mode:</strong> This is the page buyers see automatically after paying ₹99 on Razorpay or Cashfree.`;
+      }
+
+      const list = document.getElementById("deliveryZipList");
+      if (list && Array.isArray(cfg.zipPackages)) {
+        list.innerHTML = cfg.zipPackages
+          .map(
+            (z) => `
+            <div class="zip-row">
+              <div class="zip-row-left">
+                <span class="zip-icon mono">ZIP</span>
+                <div>
+                  <div class="zip-name mono">${z.filename}</div>
+                  <div class="zip-items">${z.items} · <span class="mono">${z.size}</span></div>
+                </div>
+              </div>
+              <a href="${z.path}" download class="download-btn">Download ↓</a>
+            </div>
+          `
+          )
+          .join("");
+      }
+    })();
+  </script>
+</body>
+</html>
