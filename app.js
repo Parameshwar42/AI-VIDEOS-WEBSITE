@@ -60,6 +60,12 @@
     },
     {
       type: "video",
+      videoSrc: "media/edit-3.mp4",
+      topPill: `${agLogoSvg}<span>Antigravity</span>`,
+      subPill: `STORY & UI CUTS · @PARAM.EDIT`
+    },
+    {
+      type: "video",
       videoSrc: "media/edit-2.mp4",
       topPill: `${agLogoSvg}<span>Antigravity</span>`,
       subPill: `TALKING HEAD · UI CUTS`
@@ -71,22 +77,10 @@
       caption: `Follow <strong>@param.edit</strong><br/>for the AI Skill ZIP`
     },
     {
-      type: "graphic",
-      badge: "TIMING",
-      title: "30fps Measured Motion",
-      zip: "measured-motion.md",
-      theme: "reel-theme-3",
-      mode: "ring",
-      icon: "30FPS"
-    },
-    {
-      type: "graphic",
-      badge: "11 STYLES",
-      title: "Editorial Reference System",
-      zip: "reference-profiles.md",
-      theme: "reel-theme-2",
-      mode: "captions",
-      words: ["R01–R11", "RULEBOOK", "SKILL.MD"]
+      type: "showcase-light",
+      mainVideo: "media/edit-3.mp4",
+      rawVideo: "media/edit-3.mp4",
+      caption: `Follow <strong>@param.edit</strong><br/>for the full guide`
     }
   ];
 
