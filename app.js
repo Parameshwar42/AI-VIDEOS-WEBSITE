@@ -492,7 +492,40 @@
     });
   }
 
-  // 8. Sticky Mobile Bottom Bar Reveal on Scroll
+  // 8. Checkout Urgency Countdown Timer (15-min persistent window)
+  const offerTimerEl = document.getElementById("offerTimer");
+  if (offerTimerEl) {
+    const STORAGE_KEY = "godthings_offer_end_ts";
+    const WINDOW_MS = 15 * 60 * 1000;
+
+    function getDeadline() {
+      const now = Date.now();
+      let saved = Number(localStorage.getItem(STORAGE_KEY) || "0");
+      if (!saved || saved <= now) {
+        saved = now + WINDOW_MS;
+        localStorage.setItem(STORAGE_KEY, String(saved));
+      }
+      return saved;
+    }
+
+    let deadline = getDeadline();
+    const renderTimer = () => {
+      const remaining = Math.max(0, deadline - Date.now());
+      if (remaining === 0) {
+        deadline = Date.now() + WINDOW_MS;
+        localStorage.setItem(STORAGE_KEY, String(deadline));
+      }
+      const totalSec = Math.floor(remaining / 1000);
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      offerTimerEl.textContent = `${mins}:${secs}`;
+    };
+
+    renderTimer();
+    setInterval(renderTimer, 1000);
+  }
+
+  // 9. Sticky Mobile Bottom Bar Reveal on Scroll
   const mobileBar = document.getElementById("mobileBar");
   if (mobileBar) {
     const onScroll = () => {
