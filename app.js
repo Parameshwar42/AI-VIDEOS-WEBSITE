@@ -48,9 +48,7 @@
   const reelItems = [
     {
       type: "video",
-      videoSrc: "media/edit-1.mp4",
-      topPill: `${agLogoSvg}<span>Antigravity</span>`,
-      subPill: `MOTION GRAPHICS · @PARAM.EDIT`
+      videoSrc: "media/edit-1.mp4"
     },
     {
       type: "showcase-light",
@@ -60,21 +58,17 @@
     },
     {
       type: "video",
-      videoSrc: "media/edit-3.mp4",
-      topPill: `${agLogoSvg}<span>Antigravity</span>`,
-      subPill: `STORY & UI CUTS · @PARAM.EDIT`
-    },
-    {
-      type: "video",
-      videoSrc: "media/edit-2.mp4",
-      topPill: `${agLogoSvg}<span>Antigravity</span>`,
-      subPill: `TALKING HEAD · UI CUTS`
+      videoSrc: "media/edit-3.mp4"
     },
     {
       type: "showcase-light",
       mainVideo: "media/edit-1.mp4",
       rawVideo: "media/edit-1.mp4",
       caption: `Follow <strong>@param.edit</strong><br/>for the AI Skill ZIP`
+    },
+    {
+      type: "video",
+      videoSrc: "media/edit-2.mp4"
     },
     {
       type: "showcase-light",
@@ -91,8 +85,6 @@
         return `
           <figure class="reel-card reel-video-card">
             <video src="${item.videoSrc}" autoplay muted loop playsinline preload="metadata"></video>
-            <div class="ag-pill">${item.topPill}</div>
-            <div class="ag-sub-pill">${item.subPill}</div>
           </figure>
         `;
       }
