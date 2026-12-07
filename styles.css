@@ -381,7 +381,13 @@ h2 {
   justify-content: space-between;
   padding: 14px;
   text-align: left;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.reel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.13);
 }
 
 .reel-card video {
@@ -415,9 +421,9 @@ h2 {
   white-space: nowrap;
 }
 
-/* Signature White Showcase Card (Raw footage behind + Antigravity pill above + main video) */
+/* Signature White Showcase Card (Raw footage behind + godthings.ai pill above + main video) */
 .reel-card.reel-showcase-light {
-  background: radial-gradient(circle at 52% 44%, #fff3eb 0%, #ffffff 70%);
+  background: radial-gradient(circle at 52% 44%, #fff1ec 0%, #ffffff 72%);
   color: var(--text);
   padding: 10px 8px 12px;
   justify-content: space-between;

@@ -32,18 +32,8 @@
   const yearEl = document.getElementById("yearNow");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // 2. Render Reels Showcase Marquee (Real @param.edit reels + Antigravity showcase cards)
-  const agLogoSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="agGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#60A5FA"/>
-        <stop offset="50%" stop-color="#A78BFA"/>
-        <stop offset="100%" stop-color="#F87171"/>
-      </linearGradient>
-    </defs>
-    <path d="M12 2L19.5 20.5L15.8 20.5L12 11.2L8.2 20.5L4.5 20.5L12 2Z" fill="url(#agGrad)"/>
-    <path d="M8.8 15.2C10.8 14.1 13.2 14.1 15.2 15.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>`;
+  // 2. Render Reels Showcase Marquee (Real @param.edit reels + before/after showcase cards)
+  const brandPlaySvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="#D90000" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#D90000"/><path d="M10 8.5v7l6-3.5-6-3.5z" fill="#FFFFFF"/></svg>`;
 
   const reelItems = [
     {
@@ -113,7 +103,7 @@
         return `
           <figure class="reel-card reel-showcase-light">
             <div class="reel-showcase-stage">
-              <div class="ag-pill reel-showcase-ag">${agLogoSvg}<span>Antigravity</span></div>
+              <div class="ag-pill reel-showcase-ag">${brandPlaySvg}<span>godthings.ai</span></div>
               <span class="reel-showcase-raw-badge">Raw footage</span>
               <div class="reel-showcase-raw">
                 <video src="${item.rawVideo}" autoplay muted loop playsinline preload="metadata"></video>
