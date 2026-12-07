@@ -78,13 +78,23 @@
     },
     {
       type: "video",
-      videoSrc: "media/edit-2.mp4"
+      videoSrc: "media/edit-5.mp4"
     },
     {
       type: "showcase-light",
       mainVideo: "media/edit-4.mp4",
       rawVideo: "media/edit-4.mp4",
       caption: `Follow <strong>@param.edit</strong><br/>for the AI Skill ZIP`
+    },
+    {
+      type: "video",
+      videoSrc: "media/edit-2.mp4"
+    },
+    {
+      type: "showcase-light",
+      mainVideo: "media/edit-5.mp4",
+      rawVideo: "media/edit-5.mp4",
+      caption: `Follow <strong>@param.edit</strong><br/>for the full guide`
     }
   ];
 
